@@ -1,0 +1,378 @@
+
+2026-01-07T06:04:55.811Z [error]: Borrow failed: PrismaClientValidationError: 
+Invalid `tx.borrowRecord.count()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
+
+  11 const dueDate = new Date();
+  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
+  13 return this.prisma.$transaction(async (tx) => {
+→ 14   const userBorrows = await tx.borrowRecord.count({
+         select: {
+           _count: {
+             select: {
+               _all: true
+             }
+           }
+         },
+         where: {
+           status: "BORROWED",
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T06:04:55.823Z [error]: POST /api/borrow/borrow - 
+Invalid `tx.borrowRecord.count()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
+
+  11 const dueDate = new Date();
+  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
+  13 return this.prisma.$transaction(async (tx) => {
+→ 14   const userBorrows = await tx.borrowRecord.count({
+         select: {
+           _count: {
+             select: {
+               _all: true
+             }
+           }
+         },
+         where: {
+           status: "BORROWED",
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T06:08:27.790Z [error]: Borrow failed: PrismaClientValidationError: 
+Invalid `tx.book.findUnique()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:19:34
+
+  16 });
+  17 if (userBorrows >= 3) throw new Error('Max borrow limit reached');
+  18 
+→ 19 const book = await tx.book.findUnique({
+       where: {
+     +   id: BigInt
+       }
+     })
+
+Argument `id` is missing.
+2026-01-07T06:08:27.798Z [error]: POST /api/borrow/borrow?userId=2 - 
+Invalid `tx.book.findUnique()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:19:34
+
+  16 });
+  17 if (userBorrows >= 3) throw new Error('Max borrow limit reached');
+  18 
+→ 19 const book = await tx.book.findUnique({
+       where: {
+     +   id: BigInt
+       }
+     })
+
+Argument `id` is missing.
+2026-01-07T06:46:44.092Z [error]: Token verification failed: TokenExpiredError: jwt expired
+2026-01-07T06:47:23.927Z [error]: Borrow failed: PrismaClientValidationError: 
+Invalid `tx.borrowRecord.count()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
+
+  11 const dueDate = new Date();
+  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
+  13 return this.prisma.$transaction(async (tx) => {
+→ 14   const userBorrows = await tx.borrowRecord.count({
+         select: {
+           _count: {
+             select: {
+               _all: true
+             }
+           }
+         },
+         where: {
+           status: "BORROWED",
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T06:47:23.932Z [error]: POST /api/borrow/borrow - 
+Invalid `tx.borrowRecord.count()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
+
+  11 const dueDate = new Date();
+  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
+  13 return this.prisma.$transaction(async (tx) => {
+→ 14   const userBorrows = await tx.borrowRecord.count({
+         select: {
+           _count: {
+             select: {
+               _all: true
+             }
+           }
+         },
+         where: {
+           status: "BORROWED",
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T06:48:16.544Z [error]: Borrow failed: PrismaClientValidationError: 
+Invalid `tx.borrowRecord.count()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
+
+  11 const dueDate = new Date();
+  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
+  13 return this.prisma.$transaction(async (tx) => {
+→ 14   const userBorrows = await tx.borrowRecord.count({
+         select: {
+           _count: {
+             select: {
+               _all: true
+             }
+           }
+         },
+         where: {
+           status: "BORROWED",
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T06:48:16.549Z [error]: POST /api/borrow/borrow - 
+Invalid `tx.borrowRecord.count()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
+
+  11 const dueDate = new Date();
+  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
+  13 return this.prisma.$transaction(async (tx) => {
+→ 14   const userBorrows = await tx.borrowRecord.count({
+         select: {
+           _count: {
+             select: {
+               _all: true
+             }
+           }
+         },
+         where: {
+           status: "BORROWED",
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T06:53:36.432Z [error]: Failed to fetch history: PrismaClientValidationError: 
+Invalid `this.prisma.borrowRecord.findMany()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
+
+  51 }
+  52 
+  53 async getUserHistory(userId: number, page: number, size: number) {
+→ 54   return this.prisma.borrowRecord.findMany({
+         where: {
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         },
+         skip: 0,
+         take: 10,
+         orderBy: {
+           borrowDate: "desc"
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T06:53:36.438Z [error]: GET /api/user/history - Failed to fetch history
+2026-01-07T07:01:24.445Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
+2026-01-07T07:01:24.447Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
+2026-01-07T07:01:39.085Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
+2026-01-07T07:01:39.086Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
+2026-01-07T07:03:55.517Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
+2026-01-07T07:03:55.518Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
+2026-01-07T07:04:11.689Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
+2026-01-07T07:04:11.690Z [error]: GET /api/user/history?userId=2&page=0&size=5 - Failed to fetch history
+2026-01-07T07:17:54.261Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
+2026-01-07T07:17:54.262Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
+2026-01-07T07:19:50.722Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
+2026-01-07T07:33:43.413Z [error]: Failed to fetch history: PrismaClientValidationError: 
+Invalid `this.prisma.borrowRecord.findMany()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
+
+  51 }
+  52 
+  53 async getUserHistory(userId: number, page: number, size: number) {
+→ 54   return this.prisma.borrowRecord.findMany({
+         where: {
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         },
+         skip: 0,
+         take: 10,
+         orderBy: {
+           borrowDate: "desc"
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T07:33:43.427Z [error]: GET /api/user/history - Failed to fetch history
+2026-01-07T07:34:51.072Z [error]: Failed to fetch history: PrismaClientValidationError: 
+Invalid `this.prisma.borrowRecord.findMany()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
+
+  51 }
+  52 
+  53 async getUserHistory(userId: number, page: number, size: number) {
+→ 54   return this.prisma.borrowRecord.findMany({
+         where: {
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         },
+         skip: 0,
+         take: 10,
+         orderBy: {
+           borrowDate: "desc"
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T07:34:51.078Z [error]: GET /api/user/history - Failed to fetch history
+2026-01-07T07:35:22.512Z [error]: Failed to fetch history: PrismaClientValidationError: 
+Invalid `this.prisma.borrowRecord.findMany()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
+
+  51 }
+  52 
+  53 async getUserHistory(userId: number, page: number, size: number) {
+→ 54   return this.prisma.borrowRecord.findMany({
+         where: {
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         },
+         skip: 0,
+         take: 10,
+         orderBy: {
+           borrowDate: "desc"
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T07:35:22.517Z [error]: GET /api/user/history - Failed to fetch history
+2026-01-07T13:02:36.956Z [error]: Failed to fetch history: PrismaClientValidationError: 
+Invalid `this.prisma.borrowRecord.findMany()` invocation in
+C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
+
+  51 }
+  52 
+  53 async getUserHistory(userId: number, page: number, size: number) {
+→ 54   return this.prisma.borrowRecord.findMany({
+         where: {
+       +   userId: {
+       +     equals: BigInt | BigIntFieldRefInput,
+       +     in: BigInt[] | ListBigIntFieldRefInput,
+       +     notIn: BigInt[] | ListBigIntFieldRefInput,
+       +     lt: BigInt | BigIntFieldRefInput,
+       +     lte: BigInt | BigIntFieldRefInput,
+       +     gt: BigInt | BigIntFieldRefInput,
+       +     gte: BigInt | BigIntFieldRefInput,
+       +     not: BigInt | NestedBigIntFilter
+       +   }
+         },
+         skip: 0,
+         take: 10,
+         orderBy: {
+           borrowDate: "desc"
+         }
+       })
+
+Argument `userId` is missing.
+2026-01-07T13:02:36.963Z [error]: GET /api/user/history - Failed to fetch history
+2026-01-07T13:34:20.420Z [error]: Return failed: Error: Invalid borrow record
+2026-01-07T13:34:20.436Z [error]: POST /api/borrow/return/2 - Invalid borrow record
+2026-01-07T13:50:02.110Z [error]: Return failed: Error: Invalid borrow record
+2026-01-07T13:50:02.123Z [error]: POST /api/borrow/return/2 - Invalid borrow record
+2026-01-07T13:54:42.718Z [error]: Return failed: Error: Invalid borrow record
+2026-01-07T13:54:42.727Z [error]: POST /api/borrow/return/2 - Invalid borrow record
