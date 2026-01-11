@@ -1,418 +1,56 @@
-
-2026-01-07T02:17:32.843Z [info]: Server running on port 5000
-2026-01-07T02:18:17.115Z [info]: User logged in: librarian
-2026-01-07T02:45:20.102Z [info]: Server running on port 5000
-2026-01-07T03:02:18.637Z [info]: Server running on port 5000
-2026-01-07T03:11:40.381Z [info]: Book added: Clean Code
-2026-01-07T04:43:58.054Z [info]: User logged in: user
-2026-01-07T05:42:40.681Z [info]: User logged in: librarian
-2026-01-07T06:04:55.811Z [error]: Borrow failed: PrismaClientValidationError: 
-Invalid `tx.borrowRecord.count()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
-
-  11 const dueDate = new Date();
-  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
-  13 return this.prisma.$transaction(async (tx) => {
-→ 14   const userBorrows = await tx.borrowRecord.count({
-         select: {
-           _count: {
-             select: {
-               _all: true
-             }
-           }
-         },
-         where: {
-           status: "BORROWED",
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T06:04:55.823Z [error]: POST /api/borrow/borrow - 
-Invalid `tx.borrowRecord.count()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
-
-  11 const dueDate = new Date();
-  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
-  13 return this.prisma.$transaction(async (tx) => {
-→ 14   const userBorrows = await tx.borrowRecord.count({
-         select: {
-           _count: {
-             select: {
-               _all: true
-             }
-           }
-         },
-         where: {
-           status: "BORROWED",
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T06:08:27.790Z [error]: Borrow failed: PrismaClientValidationError: 
-Invalid `tx.book.findUnique()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:19:34
-
-  16 });
-  17 if (userBorrows >= 3) throw new Error('Max borrow limit reached');
-  18 
-→ 19 const book = await tx.book.findUnique({
-       where: {
-     +   id: BigInt
-       }
-     })
-
-Argument `id` is missing.
-2026-01-07T06:08:27.798Z [error]: POST /api/borrow/borrow?userId=2 - 
-Invalid `tx.book.findUnique()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:19:34
-
-  16 });
-  17 if (userBorrows >= 3) throw new Error('Max borrow limit reached');
-  18 
-→ 19 const book = await tx.book.findUnique({
-       where: {
-     +   id: BigInt
-       }
-     })
-
-Argument `id` is missing.
-2026-01-07T06:20:20.156Z [info]: Book added: Man on fire 
-2026-01-07T06:40:21.126Z [info]: Server running on port 5000
-2026-01-07T06:42:50.126Z [info]: Server running on port 5000
-2026-01-07T06:46:44.092Z [error]: Token verification failed: TokenExpiredError: jwt expired
-2026-01-07T06:47:05.566Z [info]: User logged in: user
-2026-01-07T06:47:16.908Z [info]: User logged in: librarian
-2026-01-07T06:47:23.927Z [error]: Borrow failed: PrismaClientValidationError: 
-Invalid `tx.borrowRecord.count()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
-
-  11 const dueDate = new Date();
-  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
-  13 return this.prisma.$transaction(async (tx) => {
-→ 14   const userBorrows = await tx.borrowRecord.count({
-         select: {
-           _count: {
-             select: {
-               _all: true
-             }
-           }
-         },
-         where: {
-           status: "BORROWED",
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T06:47:23.932Z [error]: POST /api/borrow/borrow - 
-Invalid `tx.borrowRecord.count()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
-
-  11 const dueDate = new Date();
-  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
-  13 return this.prisma.$transaction(async (tx) => {
-→ 14   const userBorrows = await tx.borrowRecord.count({
-         select: {
-           _count: {
-             select: {
-               _all: true
-             }
-           }
-         },
-         where: {
-           status: "BORROWED",
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T06:48:16.544Z [error]: Borrow failed: PrismaClientValidationError: 
-Invalid `tx.borrowRecord.count()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
-
-  11 const dueDate = new Date();
-  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
-  13 return this.prisma.$transaction(async (tx) => {
-→ 14   const userBorrows = await tx.borrowRecord.count({
-         select: {
-           _count: {
-             select: {
-               _all: true
-             }
-           }
-         },
-         where: {
-           status: "BORROWED",
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T06:48:16.549Z [error]: POST /api/borrow/borrow - 
-Invalid `tx.borrowRecord.count()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:14:49
-
-  11 const dueDate = new Date();
-  12 dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
-  13 return this.prisma.$transaction(async (tx) => {
-→ 14   const userBorrows = await tx.borrowRecord.count({
-         select: {
-           _count: {
-             select: {
-               _all: true
-             }
-           }
-         },
-         where: {
-           status: "BORROWED",
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T06:49:10.047Z [info]: Server running on port 5000
-2026-01-07T06:49:11.591Z [info]: Book 2 borrowed by user 2
-2026-01-07T06:53:13.765Z [warn]: User role LIBRARIAN not authorized for USER route
-2026-01-07T06:53:29.542Z [info]: User logged in: user
-2026-01-07T06:53:36.432Z [error]: Failed to fetch history: PrismaClientValidationError: 
-Invalid `this.prisma.borrowRecord.findMany()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
-
-  51 }
-  52 
-  53 async getUserHistory(userId: number, page: number, size: number) {
-→ 54   return this.prisma.borrowRecord.findMany({
-         where: {
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         },
-         skip: 0,
-         take: 10,
-         orderBy: {
-           borrowDate: "desc"
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T06:53:36.438Z [error]: GET /api/user/history - Failed to fetch history
-2026-01-07T07:01:24.434Z [info]: History fetched for user 2
-2026-01-07T07:01:24.445Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
-2026-01-07T07:01:24.447Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
-2026-01-07T07:01:39.084Z [info]: History fetched for user 2
-2026-01-07T07:01:39.085Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
-2026-01-07T07:01:39.086Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
-2026-01-07T07:03:46.913Z [info]: History fetched for user 1
-2026-01-07T07:03:55.516Z [info]: History fetched for user 2
-2026-01-07T07:03:55.517Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
-2026-01-07T07:03:55.518Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
-2026-01-07T07:04:11.688Z [info]: History fetched for user 2
-2026-01-07T07:04:11.689Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
-2026-01-07T07:04:11.690Z [error]: GET /api/user/history?userId=2&page=0&size=5 - Failed to fetch history
-2026-01-07T07:17:54.242Z [info]: History fetched for user 2
-2026-01-07T07:17:54.261Z [error]: Failed to fetch history: TypeError: Do not know how to serialize a BigInt
-2026-01-07T07:17:54.262Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
-2026-01-07T07:19:07.899Z [info]: Server running on port 5000
-2026-01-07T07:19:35.697Z [info]: Server running on port 5000
-2026-01-07T07:19:38.718Z [info]: Server running on port 5000
-2026-01-07T07:19:50.699Z [info]: History fetched for user 2
-2026-01-07T07:19:50.722Z [error]: GET /api/user/history?userId=2&page=0&size=10 - Failed to fetch history
-2026-01-07T07:23:41.643Z [info]: Server running on port 5000
-2026-01-07T07:23:48.611Z [info]: Server running on port 5000
-2026-01-07T07:25:07.154Z [info]: Server running on port 5000
-2026-01-07T07:25:28.912Z [info]: Server running on port 5000
-2026-01-07T07:25:36.926Z [info]: Server running on port 5000
-2026-01-07T07:26:01.459Z [info]: History fetched for user 2
-2026-01-07T07:33:43.413Z [error]: Failed to fetch history: PrismaClientValidationError: 
-Invalid `this.prisma.borrowRecord.findMany()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
-
-  51 }
-  52 
-  53 async getUserHistory(userId: number, page: number, size: number) {
-→ 54   return this.prisma.borrowRecord.findMany({
-         where: {
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         },
-         skip: 0,
-         take: 10,
-         orderBy: {
-           borrowDate: "desc"
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T07:33:43.427Z [error]: GET /api/user/history - Failed to fetch history
-2026-01-07T07:34:51.072Z [error]: Failed to fetch history: PrismaClientValidationError: 
-Invalid `this.prisma.borrowRecord.findMany()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
-
-  51 }
-  52 
-  53 async getUserHistory(userId: number, page: number, size: number) {
-→ 54   return this.prisma.borrowRecord.findMany({
-         where: {
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         },
-         skip: 0,
-         take: 10,
-         orderBy: {
-           borrowDate: "desc"
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T07:34:51.078Z [error]: GET /api/user/history - Failed to fetch history
-2026-01-07T07:35:22.512Z [error]: Failed to fetch history: PrismaClientValidationError: 
-Invalid `this.prisma.borrowRecord.findMany()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
-
-  51 }
-  52 
-  53 async getUserHistory(userId: number, page: number, size: number) {
-→ 54   return this.prisma.borrowRecord.findMany({
-         where: {
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         },
-         skip: 0,
-         take: 10,
-         orderBy: {
-           borrowDate: "desc"
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T07:35:22.517Z [error]: GET /api/user/history - Failed to fetch history
-2026-01-07T07:43:35.900Z [info]: User logged in: librarian
-2026-01-07T07:44:12.334Z [warn]: User role LIBRARIAN not authorized for USER route
-2026-01-07T07:47:50.665Z [info]: Server running on port 5000
-2026-01-07T07:48:13.218Z [info]: Server running on port 5000
-2026-01-07T13:02:29.611Z [info]: User logged in: user
-2026-01-07T13:02:36.956Z [error]: Failed to fetch history: PrismaClientValidationError: 
-Invalid `this.prisma.borrowRecord.findMany()` invocation in
-C:\Users\user1\Documents\library-management-system-js\src\models\borrowModel.ts:54:37
-
-  51 }
-  52 
-  53 async getUserHistory(userId: number, page: number, size: number) {
-→ 54   return this.prisma.borrowRecord.findMany({
-         where: {
-       +   userId: {
-       +     equals: BigInt | BigIntFieldRefInput,
-       +     in: BigInt[] | ListBigIntFieldRefInput,
-       +     notIn: BigInt[] | ListBigIntFieldRefInput,
-       +     lt: BigInt | BigIntFieldRefInput,
-       +     lte: BigInt | BigIntFieldRefInput,
-       +     gt: BigInt | BigIntFieldRefInput,
-       +     gte: BigInt | BigIntFieldRefInput,
-       +     not: BigInt | NestedBigIntFilter
-       +   }
-         },
-         skip: 0,
-         take: 10,
-         orderBy: {
-           borrowDate: "desc"
-         }
-       })
-
-Argument `userId` is missing.
-2026-01-07T13:02:36.963Z [error]: GET /api/user/history - Failed to fetch history
-2026-01-07T13:03:10.502Z [info]: History fetched for user 2
-2026-01-07T13:09:11.861Z [info]: User logged in: librarian
-2026-01-07T13:34:20.420Z [error]: Return failed: Error: Invalid borrow record
-2026-01-07T13:34:20.436Z [error]: POST /api/borrow/return/2 - Invalid borrow record
-2026-01-07T13:50:02.110Z [error]: Return failed: Error: Invalid borrow record
-2026-01-07T13:50:02.123Z [error]: POST /api/borrow/return/2 - Invalid borrow record
-2026-01-07T13:54:42.718Z [error]: Return failed: Error: Invalid borrow record
-2026-01-07T13:54:42.727Z [error]: POST /api/borrow/return/2 - Invalid borrow record
-2026-01-07T13:56:19.321Z [info]: Book returned: record 1
+2026-01-10T14:51:44.380Z [info]: User registered: hema
+2026-01-10T14:54:43.822Z [info]: History fetched for user 2
+2026-01-10T14:56:12.249Z [info]: User registered: Christian
+2026-01-10T14:57:16.454Z [info]: Book added: Man on fire 
+2026-01-10T14:59:40.925Z [info]: Book dd7bd5e7-c4ce-4f36-b06d-d854fb622adb borrowed by user d0a02348-fd75-419b-b200-b97389253abc
+2026-01-10T15:07:20.373Z [info]: Server running on port 5000
+2026-01-10T15:08:10.668Z [info]: User registered: van
+2026-01-10T15:08:10.669Z [error]: Registration failed: Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client
+2026-01-10T15:08:10.670Z [error]: POST /api/auth/register - Registration failed
+2026-01-10T15:18:10.991Z [info]: Server running on port 5000
+2026-01-10T15:25:19.571Z [info]: Server running on port 5000
+2026-01-10T15:26:52.117Z [info]: User registered: samatha
+2026-01-11T10:05:03.913Z [info]: Server running on port 5000
+2026-01-11T10:10:00.673Z [info]: Server running on port 5000
+2026-01-11T10:33:54.434Z [info]: Server running on port 5000
+2026-01-11T10:35:20.995Z [info]: Server running on port 5000
+2026-01-11T10:37:40.166Z [info]: Server running on port 5000
+2026-01-11T10:54:22.947Z [info]: Server running on port 5000
+2026-01-11T10:54:50.025Z [info]: Server running on port 5000
+2026-01-11T11:00:40.824Z [warn]: Login failed for librarian
+2026-01-11T11:01:38.252Z [info]: User registered: Elsie
+2026-01-11T11:01:57.606Z [warn]: Login failed for elsie
+2026-01-11T11:02:22.467Z [info]: User logged in: Elsie
+2026-01-11T11:03:11.584Z [info]: Server running on port 5000
+2026-01-11T11:06:46.797Z [info]: User registered: Cadette
+2026-01-11T11:09:30.424Z [warn]: Login failed for Van
+2026-01-11T11:10:18.662Z [info]: User logged in: Christian
+2026-01-11T11:37:18.137Z [info]: Book added: The one and only Ivan
+2026-01-11T11:46:08.083Z [info]: Server running on port 5000
+2026-01-11T11:46:10.594Z [info]: Server running on port 5000
+2026-01-11T11:46:28.543Z [info]: Server running on port 5000
+2026-01-11T11:47:21.202Z [info]: Server running on port 5000
+2026-01-11T11:47:33.280Z [info]: Server running on port 5000
+2026-01-11T11:47:58.871Z [info]: Server running on port 5000
+2026-01-11T11:48:01.222Z [info]: Server running on port 5000
+2026-01-11T11:48:12.880Z [info]: Server running on port 5000
+2026-01-11T11:48:17.667Z [info]: Server running on port 5000
+2026-01-11T11:48:22.151Z [info]: Server running on port 5000
+2026-01-11T11:48:31.510Z [info]: Server running on port 5000
+2026-01-11T11:48:36.359Z [info]: Server running on port 5000
+2026-01-11T11:48:45.062Z [info]: Server running on port 5000
+2026-01-11T11:48:51.775Z [info]: Server running on port 5000
+2026-01-11T11:49:02.110Z [info]: Server running on port 5000
+2026-01-11T11:51:05.977Z [info]: Server running on port 5000
+2026-01-11T11:51:10.969Z [info]: Server running on port 5000
+2026-01-11T11:52:31.609Z [info]: Server running on port 5000
+2026-01-11T11:52:37.796Z [info]: Server running on port 5000
+2026-01-11T11:52:41.296Z [info]: Server running on port 5000
+2026-01-11T11:52:46.083Z [info]: Server running on port 5000
+2026-01-11T11:52:56.329Z [info]: Server running on port 5000
+2026-01-11T11:53:06.326Z [info]: Server running on port 5000
+2026-01-11T11:56:10.486Z [info]: Server running on port 5000
+2026-01-11T20:32:08.580Z [info]: Server running on port 5000
+2026-01-11T21:02:51.650Z [error]: Token verification failed: TokenExpiredError: jwt expired
+2026-01-11T21:03:14.127Z [info]: User logged in: Christian
+2026-01-11T21:03:19.775Z [info]: Book added: Mrs.Frisby and the Rats of NIMH

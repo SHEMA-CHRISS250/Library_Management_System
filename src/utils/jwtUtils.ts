@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { Role } from '@prisma/client';
 
-export const generateToken = (userId: number, role: Role): string => {
+export const generateToken = (userId: string, role: Role): string => {
   return jwt.sign({ userId, role }, process.env.JWT_SECRET!, { expiresIn: '1h' });
 };
 

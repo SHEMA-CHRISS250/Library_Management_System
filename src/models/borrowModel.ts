@@ -7,17 +7,26 @@ export class BorrowModel {
     this.prisma = new PrismaClient();
   }
 
-  async borrowBook(userId: number, bookId:number) {
+  async borrowBook(userId: string, bookId: string) {
     const dueDate = new Date();
     dueDate.setDate(dueDate.getDate() + 14); // 2 weeks
+
     return this.prisma.$transaction(async (tx) => {
       const userBorrows = await tx.borrowRecord.count({
         where: { userId, status: BorrowStatus.BORROWED }
       });
-      if (userBorrows >= 3) throw new Error('Max borrow limit reached');
 
-      const book = await tx.book.findUnique({ where: { id: bookId } });
-      if (!book || book.availableCopies <= 0) throw new Error('Book unavailable');
+      if (userBorrows >= 3) {
+        throw new Error('Max borrow limit reached');
+      }
+
+      const book = await tx.book.findUnique({
+        where: { id: bookId }
+      });
+
+      if (!book || book.availableCopies <= 0) {
+        throw new Error('Book unavailable');
+      }
 
       await tx.book.update({
         where: { id: bookId },
@@ -25,18 +34,29 @@ export class BorrowModel {
       });
 
       return tx.borrowRecord.create({
-        data: { userId, bookId, dueDate, status: BorrowStatus.BORROWED }
+        data: {
+          userId,
+          bookId,
+          dueDate,
+          status: BorrowStatus.BORROWED
+        }
       });
     });
   }
 
-  async returnBook(recordId: number) {
+  async returnBook(recordId: string) {
     return this.prisma.$transaction(async (tx) => {
-      const record = await tx.borrowRecord.findUnique({ where: { id: recordId } });
-      if (!record || record.status !== BorrowStatus.BORROWED) throw new Error('Invalid borrow record');
+      const record = await tx.borrowRecord.findUnique({
+        where: { id: recordId }
+      });
+
+      if (!record || record.status !== BorrowStatus.BORROWED) {
+        throw new Error('Invalid borrow record');
+      }
 
       const now = new Date();
-      const status = record.dueDate < now ? BorrowStatus.OVERDUE : BorrowStatus.RETURNED;
+      const status =
+        record.dueDate < now ? BorrowStatus.OVERDUE : BorrowStatus.RETURNED;
 
       await tx.book.update({
         where: { id: record.bookId },
@@ -50,7 +70,7 @@ export class BorrowModel {
     });
   }
 
-  async getUserHistory(userId: number, page: number, size: number) {
+  async getUserHistory(userId: string, page: number, size: number) {
     return this.prisma.borrowRecord.findMany({
       where: { userId },
       skip: page * size,

@@ -15,9 +15,12 @@ export class AuthController {
   static validationRules = [
     body('username').notEmpty().withMessage('Username is required'),
     body('password').notEmpty().withMessage('Password is required'),
-    body('email').isEmail().withMessage('Invalid email'),
-    body('role').isIn(['LIBRARIAN', 'USER']).withMessage('Invalid role')
-  ];
+    body('email')
+    .isEmail().withMessage('Invalid email')
+    .matches(/^[a-z]/).withMessage('Email must start with a lowercase letter'),
+
+  body('role').isIn(['LIBRARIAN', 'USER']).withMessage('Invalid role')
+];
 
   //REGISTER 
   register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -25,23 +28,19 @@ export class AuthController {
     try {
       const user = await this.userModel.createUser(username, password, email, role);
 
-      const token = generateToken(Number(user.id), user.role);
+      const token = generateToken(user.id, user.role);
+    logger.info(`User registered: ${username}`);
 
-      res.cookie('token', token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production'
-      });
+    res.status(201).json({
+      token,
+      user: {
+        id: user.id,        // UUID string
+        username: user.username,
+        role: user.role
+      }
+    });
 
-      logger.info(`User registered: ${username}`);
-
-      res.status(201).json({
-        token,
-        user: {
-          id: Number(user.id),
-          username,
-          role: user.role
-        }
-      });
+    
     } catch (err) {
       logger.error(`Registration failed: ${err}`);
       next(new Error('Registration failed'));
@@ -60,7 +59,7 @@ export class AuthController {
         return;
       }
 
-      const token = generateToken(Number(user.id), user.role);
+      const token = generateToken(user.id, user.role);
 
       res.cookie('token', token, {
         httpOnly: true,
@@ -72,7 +71,7 @@ export class AuthController {
       res.status(200).json({
         token,
         user: {
-          id: Number(user.id),
+          id: user.id,
           username,
           role: user.role
         }
@@ -97,7 +96,7 @@ export class AuthController {
       logger.info(`Librarian registered: ${username}`);
 
       res.status(201).json({
-        id: Number(user.id),
+        id: user.id,
         username,
         role: 'LIBRARIAN'
       });
